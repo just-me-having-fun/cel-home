@@ -1,3 +1,13 @@
+# CEL Home
+
+A minimal home screen for Samsung Tizen TVs, themed for the Center for Entrepreneurial Leadership (CEL), BITS Pilani.
+Fork of [Lumen Launcher](https://github.com/emanueldonadon1/lumen-launcher) (MIT). Changes: CEL logo and colours,
+campus line-art wallpaper, no clock/rows/hint bar, three word pills (Apps, Mirror, Settings). Theme lives in `src/css/cel.css`.
+
+Install: TizenBrew Installer -> install from GitHub -> `just-me-having-fun/cel-home`.
+
+---
+
 <div align="center">
 
 <img src="src/icon.png" width="160" alt="Lumen Launcher">

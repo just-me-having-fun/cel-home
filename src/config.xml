@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
-        id="https://github.com/emanueldonadon1/lumen-launcher"
-        version="0.3.1"
+        id="https://github.com/just-me-having-fun/cel-home"
+        version="1.0.0"
         viewmodes="maximized">
 
     <!-- package: EXACTLY 10 alphanumeric chars. app id: <package>.<AlphanumericName> -->
-    <tizen:application id="LumenLnch0.LumenLauncher"
-                       package="LumenLnch0"
+    <tizen:application id="CELHomeTV1.CELHome"
+                       package="CELHomeTV1"
                        required_version="6.0"/>
 
-    <name>Lumen Launcher</name>
-    <description>Minimal, ad-free launcher for Samsung Tizen TVs.</description>
-    <author href="https://github.com/emanueldonadon1">Lumen Launcher contributors</author>
+    <name>CEL Home</name>
+    <description>CEL home screen for Samsung Tizen TVs. A fork of Lumen Launcher (MIT).</description>
+    <author href="https://github.com/just-me-having-fun">CEL Home (fork of Lumen Launcher)</author>
     <license href="https://opensource.org/licenses/MIT">MIT</license>
 
     <icon src="icon.png"/>

@@ -1,0 +1,33 @@
+/* CEL theme: palette sampled from the CEL logo */
+:root{
+  --c-bg:#141414; --c-accent:#F5CF30; --c-text:#EDEDED;
+  --c-text-dim:rgba(237,237,237,.6);
+  --c-surface:rgba(245,207,48,.10); --c-surface-strong:rgba(245,207,48,.22);
+}
+.wallpaper{background:#141414 url("../assets/cel/campus.jpg") center/cover no-repeat !important;}
+.wallpaper::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,.15) 45%,rgba(20,20,20,.85) 100%);}
+.wp--day,.wp--photo{display:none !important;}
+.tile::before{border-color:#F5CF30 !important;}
+.icon-btn::before{background:#F5CF30 !important;}
+.clock__greeting{display:none;}
+.cel-logo{display:block;height:130px;margin:-10px 0 14px -10px;}
+.clock__time{color:#EDEDED;}
+.clock__date{color:#F5CF30;opacity:.9;}
+
+/* v2: plain centre, words-only pills top right */
+.clock__time,.clock__date{display:none !important;}
+[data-screen="home"] .home__rows,[data-screen="home"] > .hints{display:none !important;}
+.wchip{display:none !important;}
+.wallpaper::after{background:linear-gradient(180deg,rgba(20,20,20,.35) 0%,rgba(20,20,20,0) 30%,rgba(20,20,20,.25) 100%) !important;}
+.topbar{align-items:flex-start;}
+.icon-btn.pill{width:auto !important;height:auto !important;border-radius:999px !important;
+  padding:12px 28px;margin-left:16px;font:500 26px/1 var(--font);letter-spacing:.02em;
+  color:#EDEDED;background:rgba(20,20,20,.55);border:1.5px solid rgba(237,237,237,.22);}
+.icon-btn.pill::before{border-radius:999px !important;}
+.icon-btn.pill.is-focused{color:#141414;transform:translateZ(0) scale(1.06);border-color:#F5CF30;}
+.icon-btn.pill span{position:relative;}
+
+/* boot: plain CEL ink while apps load; intro animations wait until boot ends */
+.boot{background:#141414 !important;}
+.boot > *{display:none !important;}

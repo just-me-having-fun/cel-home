@@ -153,8 +153,8 @@
       LL.nav.defineZone('home.top', {
         el: this.el.querySelector('.topbar__actions'),
         orientation: 'horizontal',
-        neighbors: { down: 'home.row.favorites' },
-        fallback: 'home.row.favorites',
+        neighbors: {},          /* CEL: rows are hidden, the pills are the whole UI */
+        fallback: 'home.top',
         onFocus: function () { setPage(null); },
         onEnter: onTopEnter
       });
@@ -187,13 +187,12 @@
     },
 
     onShow: function (params) {
-      if (params.restored && this.lastZone) { LL.nav.focus(this.lastZone); return; }
-      LL.nav.focus('home.row.favorites');
+      LL.nav.focus('home.top', 0);   /* CEL: always start on "Apps" */
     },
 
     onHide: function () {
       var cur = LL.nav.current();
-      this.lastZone = cur ? cur.zoneId : 'home.row.favorites';
+      this.lastZone = 'home.top';
     },
 
     onKey: function (action) {
