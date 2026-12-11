@@ -31,3 +31,21 @@
 /* boot: plain CEL ink while apps load; intro animations wait until boot ends */
 .boot{background:#141414 !important;}
 .boot > *{display:none !important;}
+
+/* v1.1: CEL panels + Mirror guide */
+.panel{background:#161616 !important;border-left:1px solid rgba(245,207,48,.18);}
+.row::before{background:#F5CF30 !important;}
+.row.is-focused{color:#141414 !important;}
+.row.is-focused .row__value{color:#3a3a3a !important;}
+.tile::before{border-color:#F5CF30 !important;}
+.mirror__sub{font-size:26px;color:var(--c-text-dim);margin:-6px 0 26px;}
+.mirror__os{font-size:26px;color:#F5CF30;margin:-6px 0 30px;letter-spacing:.04em;}
+.mirror__steps{list-style:none;margin:0 0 34px;padding:0;}
+.mstep{display:flex;align-items:flex-start;margin-bottom:34px;font-size:30px;line-height:1.35;}
+.mstep__n{flex:0 0 52px;height:52px;margin-right:24px;border-radius:50%;border:2px solid #F5CF30;color:#F5CF30;
+  display:flex;align-items:center;justify-content:center;font-size:24px;}
+.mstep__t{padding-top:6px;}
+.mstep b{font-weight:600;color:#fff;}
+.kbd{display:inline-block;min-width:44px;padding:4px 14px;margin:0 4px;border-radius:10px;border:1.5px solid rgba(237,237,237,.45);
+  font-size:26px;line-height:1.3;text-align:center;background:rgba(255,255,255,.06);}
+.mirror__note{font-size:22px;color:var(--c-text-dim);margin:0 0 30px;}

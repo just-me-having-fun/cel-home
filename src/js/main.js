@@ -63,7 +63,7 @@
     });
     LL.saver.init();
 
-    ['home', 'apps', 'settings', 'shelf', 'editor', 'weather', 'inputs', 'city'].forEach(function (id) {
+    ['home', 'apps', 'settings', 'shelf', 'editor', 'weather', 'inputs', 'mirror', 'city'].forEach(function (id) {
       LL.router.register(id, LL.screens[id]);
     });
     LL.router.show('home');

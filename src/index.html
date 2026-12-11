@@ -52,7 +52,7 @@
           <div class="topbar__actions">
             <div class="wchip" role="button" data-action="weather" data-i18n-label="weather" style="display:none"><span class="wchip__icon"></span><span class="wchip__temp"></span></div>
             <div class="icon-btn pill" role="button" data-action="apps" data-i18n-label="allApps"><span>Apps</span></div>
-            <div class="icon-btn pill" role="button" data-action="inputs" data-i18n-label="inputs"><span>Mirror</span></div>
+            <div class="icon-btn pill" role="button" data-action="mirror" data-i18n-label="inputs"><span>Mirror</span></div>
             <div class="icon-btn pill" role="button" data-action="settings" data-i18n-label="settings"><span>Settings</span></div>
           </div>
         </header>
@@ -123,6 +123,26 @@
         <h1 class="panel__title" data-i18n="inputs"></h1>
         <div class="panel__viewport">
           <div class="panel__list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ CEL: Mirror ============ -->
+    <section class="screen screen--overlay" data-screen="mirror">
+      <aside class="panel mirror">
+        <h1 class="panel__title">Mirror</h1>
+        <div class="mirror__pick">
+          <p class="mirror__sub">What are you sharing from?</p>
+          <div class="mirror__list">
+            <div class="row" role="button" data-os="windows"><span class="row__label">Windows</span><span class="row__value">›</span></div>
+            <div class="row" role="button" data-os="mac"><span class="row__label">macOS</span><span class="row__value">›</span></div>
+          </div>
+        </div>
+        <div class="mirror__guide" style="display:none">
+          <p class="mirror__os"></p>
+          <ol class="mirror__steps"></ol>
+          <p class="mirror__note">Laptop and TV need to be on the same Wi-Fi.</p>
+          <div class="mirror__done"><div class="row" role="button"><span class="row__label">Done</span></div></div>
         </div>
       </aside>
     </section>
@@ -223,6 +243,7 @@
   <script defer src="js/screens/editor.js"></script>
   <script defer src="js/screens/weather.js"></script>
   <script defer src="js/screens/inputs.js"></script>
+  <script defer src="js/screens/mirror.js"></script>
   <script defer src="js/screens/city.js"></script>
   <script defer src="js/main.js"></script>
 </body>

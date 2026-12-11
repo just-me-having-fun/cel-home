@@ -112,6 +112,7 @@
     var action = el.getAttribute('data-action');
     if (action === 'weather') LL.router.show('weather');
     else if (action === 'inputs') LL.router.show('inputs');
+    else if (action === 'mirror') LL.router.show('mirror');
     else if (action === 'apps') LL.router.show('apps');
     else if (action === 'settings') LL.router.show('settings');
   }
