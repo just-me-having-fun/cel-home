@@ -2,7 +2,7 @@
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
         id="https://github.com/just-me-having-fun/cel-home"
-        version="1.2.0"
+        version="1.2.1"
         viewmodes="maximized">
 
     <!-- package: EXACTLY 10 alphanumeric chars. app id: <package>.<AlphanumericName> -->
@@ -42,6 +42,8 @@
 
     <!-- Keep the app warm in memory for near-instant reopen (ignored if unsupported) -->
     <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"/>
+    <!-- Eligible for Samsung "Autorun Last App": resume CEL Home on power-on -->
+    <tizen:metadata key="http://samsung.com/tv/metadata/appbootingsupport" value="true"/>
 
     <access origin="*" subdomains="true"/>
     <!-- file: is required to show icons of installed apps returned by getAppsInfo() -->
