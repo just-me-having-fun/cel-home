@@ -1,6 +1,6 @@
 /*
  * CEL: Mirror panel. Pick how to connect:
- *   - Low-latency stream: Moonlight on the TV + Sunshine on the computer (we only detect/launch Moonlight)
+ *   - Moonlight: Moonlight on the TV + Sunshine on the computer (we only detect/launch Moonlight)
  *   - Windows / macOS: a 3-step guide for the TV's built-in receivers (Miracast, AirPlay)
  * The TV's name comes from its local API on port 8001.
  */

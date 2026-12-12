@@ -16,7 +16,7 @@
     'Ars Technica': 'ars', 'Crunchbase News': 'crunchbase', 'Forbes': 'forbes'
   };
 
-  var host, listEl, trackEl, built = false, current = [];
+  var host, listEl, trackEl, built = false, current = [], shift = 0;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -82,7 +82,22 @@
     current.forEach(function (it) { trackEl.appendChild(card(it)); });
     host.classList.toggle('has-news', current.length > 0);
     trackEl.style.transform = '';
+    shift = 0;
+    showWhole();
     if (LL.nav && LL.nav.refresh) LL.nav.refresh('home.news');
+  }
+
+  // Hide any card the list band would cut in half (e.g. the bottom one behind the ticker),
+  // so the column only ever shows whole cards. visibility keeps layout + nav intact.
+  function showWhole() {
+    if (!listEl) return;
+    var h = listEl.clientHeight;
+    var cards = trackEl.children;
+    for (var i = 0; i < cards.length; i++) {
+      var top = cards[i].offsetTop - shift;
+      var whole = top >= 0 && top + cards[i].offsetHeight <= h;
+      cards[i].style.visibility = whole ? '' : 'hidden';
+    }
   }
 
   // Scroll the focused card to the top of the visible list band.
@@ -91,7 +106,15 @@
     if (!node) return;
     var maxShift = Math.max(0, trackEl.scrollHeight - listEl.clientHeight);
     var y = Math.min(node.offsetTop, maxShift);
+    // Near the end, align to a card top instead of the raw max so no card is half-shown at the top.
+    if (y < node.offsetTop) {
+      for (var i = 0; i < trackEl.children.length; i++) {
+        if (trackEl.children[i].offsetTop >= y) { y = trackEl.children[i].offsetTop; break; }
+      }
+    }
+    shift = y;
     trackEl.style.transform = y ? 'translate3d(0,' + (-y) + 'px,0)' : '';
+    showWhole();
   }
 
   function openCard(node) {
@@ -119,6 +142,7 @@
   function init() {
     if (!build()) return;
     registerZone();
+    window.addEventListener('load', showWhole);   // web fonts can change card heights after first render
     if (LL.news) {
       LL.news.onChange(render);
       LL.news.start();

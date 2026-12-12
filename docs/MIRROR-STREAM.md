@@ -1,6 +1,6 @@
-# Low-latency stream (Moonlight + Sunshine)
+# Streaming with Moonlight and Sunshine
 
-The **Low-latency stream** option in CEL's Mirror panel shows your PC or Mac on the
+The **Moonlight** option in CEL's Mirror panel shows your PC or Mac on the
 TV with much lower lag than the TV's built-in Miracast/AirPlay receivers, with proper
 audio and up to 1080p or 4K.
 
@@ -36,7 +36,7 @@ first run), and set a username and password. Keep it running.
 
 ## 3. Pair
 
-1. On the TV: Mirror > Low-latency stream > **Open Moonlight**.
+1. On the TV: Mirror > Moonlight > **Open Moonlight**.
 2. Moonlight finds your computer on the network. Pick it.
 3. Moonlight shows a PIN. Enter it in Sunshine's web page under **PIN**.
 
