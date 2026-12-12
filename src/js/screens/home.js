@@ -154,8 +154,7 @@
       LL.nav.defineZone('home.top', {
         el: this.el.querySelector('.topbar__actions'),
         orientation: 'horizontal',
-        /* CEL: rows are hidden; Right crosses into the news column when it has items */
-        neighbors: { right: function () { return (LL.newsfeed && LL.newsfeed.hasItems()) ? 'home.news' : null; } },
+        neighbors: {},          /* CEL: rows are hidden, the pills are the whole UI */
         fallback: 'home.top',
         onFocus: function () { setPage(null); },
         onEnter: onTopEnter
