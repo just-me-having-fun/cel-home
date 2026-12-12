@@ -132,10 +132,11 @@
       <aside class="panel mirror">
         <h1 class="panel__title">Mirror</h1>
         <div class="mirror__pick">
-          <p class="mirror__sub">What are you sharing from?</p>
+          <p class="mirror__sub">How do you want to connect?</p>
           <div class="mirror__list">
-            <div class="row" role="button" data-os="windows"><span class="row__label">Windows</span><span class="row__value">›</span></div>
-            <div class="row" role="button" data-os="mac"><span class="row__label">macOS</span><span class="row__value">›</span></div>
+            <div class="row" role="button" data-os="stream"><span class="row__label">Low-latency stream</span><span class="row__value">Best ›</span></div>
+            <div class="row" role="button" data-os="windows"><span class="row__label">Windows · built-in</span><span class="row__value">›</span></div>
+            <div class="row" role="button" data-os="mac"><span class="row__label">macOS · built-in</span><span class="row__value">›</span></div>
           </div>
         </div>
         <div class="mirror__guide" style="display:none">
@@ -143,6 +144,16 @@
           <ol class="mirror__steps"></ol>
           <p class="mirror__note">Laptop and TV need to be on the same Wi-Fi.</p>
           <div class="mirror__done"><div class="row" role="button"><span class="row__label">Done</span></div></div>
+        </div>
+        <div class="mirror__stream" style="display:none">
+          <p class="mirror__os">Low-latency stream</p>
+          <p class="mirror__note mirror__stream-status"></p>
+          <ol class="mirror__steps mirror__stream-steps"></ol>
+          <p class="mirror__note">5 GHz or Ethernet. 1080p/60. 20–50 Mbps.</p>
+          <div class="mirror__done mirror__stream-actions">
+            <div class="row" role="button" data-action="open" style="display:none"><span class="row__label">Open Moonlight</span></div>
+            <div class="row" role="button" data-action="back"><span class="row__label">Done</span></div>
+          </div>
         </div>
       </aside>
     </section>
