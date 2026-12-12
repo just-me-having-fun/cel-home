@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://github.com/just-me-having-fun/cel-home-key"
+        version="1.0.0"
+        viewmodes="maximized">
+    <tizen:application id="CELKeyTV01.CELKey"
+                       package="CELKeyTV01"
+                       required_version="6.0"/>
+    <name>CEL Key</name>
+    <description>Launches CEL Home and exits.</description>
+    <icon src="icon.png"/>
+    <content src="index.html"/>
+    <tizen:profile name="tv-samsung"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <tizen:setting screen-orientation="landscape"
+                   context-menu="disable"
+                   background-support="disable"
+                   encryption="disable"
+                   install-location="auto"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <access origin="*" subdomains="true"/>
+</widget>

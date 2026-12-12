@@ -1,0 +1,57 @@
+name: key-release
+
+on:
+  push:
+    tags: ['key-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  wgt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check key config.xml version matches the tag
+        run: |
+          v=$(python3 -c "import re;print(re.search(r'<widget[^>]*\sversion=\"([^\"]+)\"', open('key/config.xml').read(), re.S).group(1))")
+          test "key-v$v" = "${GITHUB_REF_NAME}" || { echo "key/config.xml is $v but tag is ${GITHUB_REF_NAME}"; exit 1; }
+
+      - name: Build key WGT
+        run: |
+          cd key
+          zip -r ../CELKey.wgt config.xml index.html icon.png
+
+      - name: Sign (Tizen author + Tizen public distributor)
+        env:
+          TIZEN_AUTHOR_P12: ${{ secrets.TIZEN_AUTHOR_P12 }}
+          TIZEN_AUTHOR_PASSWORD: ${{ secrets.TIZEN_AUTHOR_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$TIZEN_AUTHOR_P12" || { echo "::error::secret TIZEN_AUTHOR_P12 is missing"; exit 1; }
+          C="$RUNNER_TEMP/certs"; mkdir -p "$C"
+          echo "$TIZEN_AUTHOR_P12" | base64 -d > "$C/author.p12"
+
+          curl -fsSL -o "$C/cg.zip" https://download.tizen.org/sdk/tizenstudio/official/binary/certificate-generator_0.1.4_ubuntu-64.zip
+          echo "446aa52f249205f4ad573173b02c9c38aa5de0316028b77dd189e44fd5f75964  $C/cg.zip" | sha256sum -c -
+          unzip -q -j "$C/cg.zip" 'data/tools/certificate-generator/certificates/distributor/sdk-public/tizen-distributor-signer.p12' -d "$C"
+
+          DPW=$(openssl rand -hex 16)
+          openssl pkcs12 -legacy -in "$C/tizen-distributor-signer.p12" -passin pass:tizenpkcs12passfordsigner -nodes -out "$C/dist.pem"
+          openssl pkcs12 -export -in "$C/dist.pem" -passout "pass:$DPW" -out "$C/distributor.p12"
+
+          pwsh tools/sign.ps1 -In CELKey.wgt -Author "$C/author.p12" -AuthorPassword "$TIZEN_AUTHOR_PASSWORD" \
+                              -Distributor "$C/distributor.p12" -DistributorPassword "$DPW"
+          pwsh tools/sign.ps1 -Verify CELKey.wgt
+          rm -rf "$C"
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CELKey.wgt
+          generate_release_notes: true
