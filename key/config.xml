@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
         id="https://github.com/just-me-having-fun/cel-home-key"
-        version="1.0.0"
+        version="1.0.1"
         viewmodes="maximized">
     <tizen:application id="CELKeyTV01.CELKey"
                        package="CELKeyTV01"
@@ -21,3 +21,4 @@
     <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
     <access origin="*" subdomains="true"/>
 </widget>
+

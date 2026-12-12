@@ -1,4 +1,4 @@
-name: key-release
+﻿name: key-release
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
       - name: Build key WGT
         run: |
           cd key
-          zip -r ../CELKey.wgt config.xml index.html icon.png
+          zip -r ../CELKey.wgt config.xml index.html icon.png key.js key.css
 
       - name: Sign (Tizen author + Tizen public distributor)
         env:
@@ -55,3 +55,4 @@ jobs:
         with:
           files: CELKey.wgt
           generate_release_notes: true
+

@@ -3,28 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>CEL Key</title>
-<style>html,body{margin:0;background:#141414;overflow:hidden}</style>
+<link rel="stylesheet" href="key.css">
 </head>
 <body>
-<script>
-(function () {
-  function exitApp() {
-    try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
-  }
-  function go() {
-    try {
-      tizen.application.launch(
-        'CELHomeTV1.CELHome',
-        function () { setTimeout(exitApp, 250); },
-        function () { setTimeout(exitApp, 250); }
-      );
-    } catch (e) {
-      setTimeout(exitApp, 250);
-    }
-  }
-  if (window.tizen && tizen.application) go();
-  else document.addEventListener('DOMContentLoaded', go);
-})();
-</script>
+<script src="key.js"></script>
 </body>
 </html>
