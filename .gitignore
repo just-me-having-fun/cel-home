@@ -21,3 +21,8 @@ Thumbs.db
 author.password
 *.pem
 *.key
+
+# Local build artifacts / backups
+*.bak
+__pycache__/
+*.pyc
