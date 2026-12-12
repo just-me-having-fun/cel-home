@@ -38,7 +38,6 @@
 
 .feed__card {
   display: flex;
-  gap: 18px;
   align-items: center;
   margin-bottom: 18px;
   padding: 15px 20px;
@@ -60,7 +59,7 @@
   background: #1c1c1c center/cover no-repeat;
 }
 
-.feed__body { flex: 1; min-width: 0; }
+.feed__body { flex: 1; min-width: 0; margin-left: 18px; }
 
 .feed__hl {
   font: 600 25px/1.26 var(--font, sans-serif);
@@ -81,7 +80,6 @@
 .feed__src {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   background: rgba(255, 255, 255, 0.92);
   border-radius: 28px;
   padding: 5px 15px 5px 6px;
@@ -89,6 +87,7 @@
 .feed__logo {
   width: 28px;
   height: 28px;
+  margin-right: 9px;
   border-radius: 7px;
   object-fit: cover;
   background: #fff;
