@@ -20,7 +20,8 @@
   font-size: 30px; line-height: 1.7; color: rgba(237,237,237,.55); margin-bottom: 52px;
 }
 .cast-url { color: #F5CF30; font-weight: 800; }
-.cast-pins { display: flex; gap: 22px; }
+.cast-pins { display: flex; }
+.cast-pins > * + * { margin-left: 22px; }
 .cast-digit {
   width: 120px; height: 152px; display: flex; align-items: center; justify-content: center;
   font-size: 94px; font-weight: 800; color: #F5CF30;
