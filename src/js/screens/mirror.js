@@ -82,6 +82,7 @@
   }
 
   function showGuide(os) {
+    if (os === 'instant') { LL.router.show('cast'); return; }
     if (os === 'stream') { showStream(); return; }
     var g = GUIDES[os];
     if (!g) return;

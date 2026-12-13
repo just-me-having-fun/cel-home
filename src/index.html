@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/extras.css">
   <link rel="stylesheet" href="css/tiers.css">
   <link rel="stylesheet" href="css/cel.css">
+  <link rel="stylesheet" href="css/cast.css">
 </head>
 <body class="is-booting">
 
@@ -134,6 +135,7 @@
         <div class="mirror__pick">
           <p class="mirror__sub">How do you want to connect?</p>
           <div class="mirror__list">
+            <div class="row" role="button" data-os="instant"><span class="row__label">Instant Share</span><span class="row__value">›</span></div>
             <div class="row" role="button" data-os="stream"><span class="row__label">Moonlight</span><span class="row__value">›</span></div>
             <div class="row" role="button" data-os="windows"><span class="row__label">Windows</span><span class="row__value">›</span></div>
             <div class="row" role="button" data-os="mac"><span class="row__label">macOS</span><span class="row__value">›</span></div>
@@ -156,6 +158,18 @@
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- ============ CEL: Instant Share (fullscreen receiver) ============ -->
+    <section class="screen" data-screen="cast">
+      <div class="cast-wait">
+        <div class="cast-kicker">Instant Share</div>
+        <h1 class="cast-h1">Put your screen on this TV</h1>
+        <div class="cast-steps">On your phone or laptop, open<br><span class="cast-url">is.gd/celcast</span><br>and enter this code</div>
+        <div class="cast-pins" id="cast-pins"></div>
+        <div class="cast-foot" id="cast-foot">Waiting for a device…</div>
+      </div>
+      <div class="cast-stage"><video id="cast-video" autoplay playsinline></video></div>
     </section>
 
     <!-- ============ City picker ============ -->
@@ -255,6 +269,7 @@
   <script defer src="js/screens/weather.js"></script>
   <script defer src="js/screens/inputs.js"></script>
   <script defer src="js/screens/mirror.js"></script>
+  <script defer src="js/screens/cast.js"></script>
   <script defer src="js/services/ticker.js"></script>
   <script defer src="js/screens/city.js"></script>
   <script defer src="js/main.js"></script>

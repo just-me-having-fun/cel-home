@@ -2,7 +2,7 @@
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:tizen="http://tizen.org/ns/widgets"
         id="https://github.com/just-me-having-fun/cel-home"
-        version="1.2.6"
+        version="1.2.7"
         viewmodes="maximized">
 
     <!-- package: EXACTLY 10 alphanumeric chars. app id: <package>.<AlphanumericName> -->
@@ -47,5 +47,5 @@
 
     <access origin="*" subdomains="true"/>
     <!-- file: is required to show icons of installed apps returned by getAppsInfo() -->
-    <tizen:content-security-policy>default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https:; connect-src 'self' https: http://127.0.0.1:8001</tizen:content-security-policy>
+    <tizen:content-security-policy>default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https:; connect-src 'self' https: wss: http://127.0.0.1:8001</tizen:content-security-policy>
 </widget>

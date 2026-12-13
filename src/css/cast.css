@@ -1,0 +1,35 @@
+/* CEL Instant Share — fullscreen WebRTC receiver screen */
+[data-screen="cast"] {
+  background: #141414;
+}
+.cast-wait {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 60px;
+  background: radial-gradient(1500px 950px at 50% -5%, #201e12, #141414);
+}
+.cast-kicker {
+  font-size: 28px; letter-spacing: .3em; text-transform: uppercase;
+  color: #F5CF30; margin-bottom: 30px;
+}
+.cast-h1 {
+  font-size: 60px; font-weight: 800; letter-spacing: -1px;
+  color: #EDEDED; margin: 0 0 22px;
+}
+.cast-steps {
+  font-size: 30px; line-height: 1.7; color: rgba(237,237,237,.55); margin-bottom: 52px;
+}
+.cast-url { color: #F5CF30; font-weight: 800; }
+.cast-pins { display: flex; gap: 22px; }
+.cast-digit {
+  width: 120px; height: 152px; display: flex; align-items: center; justify-content: center;
+  font-size: 94px; font-weight: 800; color: #F5CF30;
+  background: #1b1b1b; border: 2px solid rgba(245,207,48,.35); border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+}
+.cast-foot {
+  position: absolute; bottom: 44px; font-size: 24px; color: rgba(237,237,237,.55);
+}
+.cast-foot.is-connecting { color: #F5CF30; }
+.cast-stage { position: absolute; inset: 0; display: none; background: #000; }
+.cast-stage video { width: 100%; height: 100%; object-fit: contain; background: #000; }

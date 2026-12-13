@@ -124,11 +124,25 @@
   position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
   background: #000;
   z-index: 80;
+  overflow: hidden;
   opacity: 0;
   visibility: hidden;
   transition: opacity 800ms ease, visibility 0s linear 800ms;
 }
+/* Photo screensaver: a blurred copy of the image fills the 16:9 frame, the
+   sharp photo sits centered on top (no hard bars, nobody cropped). */
+.saver::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: url(../assets/saver/group.jpg) center center / cover no-repeat;
+  filter: blur(32px) brightness(0.5);
+  transform: scale(1.15);
+}
+.saver::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: url(../assets/saver/group.jpg) center center / contain no-repeat;
+}
 .saver.is-on { opacity: 1; visibility: visible; transition: opacity 800ms ease; }
+.saver__box { display: none; }          /* photo-only: clock/weather hidden */
 .saver__box {
   position: absolute; top: 0; left: 0;
   color: rgba(255, 255, 255, 0.82);     /* not full white: kinder to OLED panels */
