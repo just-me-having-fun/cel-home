@@ -27,7 +27,7 @@
   function showVideo(stream) {
     videoEl.srcObject = stream;
     waitEl.style.display = 'none';
-    stageEl.style.display = 'block';
+    stageEl.style.display = 'flex';
     try { videoEl.play(); } catch (e) {}
   }
 
